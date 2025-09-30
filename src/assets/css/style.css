@@ -9,3 +9,8 @@
 	padding:0px!important;
 	width: 100%!important;
 }
+
+:root {
+  /* Set the background of the entire app */
+  --ion-background-color: #fffff;
+}

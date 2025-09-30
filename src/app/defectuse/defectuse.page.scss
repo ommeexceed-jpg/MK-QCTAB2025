@@ -11,3 +11,70 @@
 .container{
     margin-top: -40px !important
 }
+
+ion-toolbar {
+    --color: #ffffff;
+    --background: #ffffff;
+}
+ion-toolbar {
+    --color: #ffffff;
+    --background: #ffffff;
+}
+ion-header{ 
+    --color: #ffffff;
+    --background: #ffffff;
+}
+ion-content{ 
+    --color: #ffffff;
+    --background: #ffffff;
+}
+ion-select{ 
+    --color: #ffffff;
+    --background: #ffffff;
+}
+ion-select-option { 
+    --color: #ffffff;
+    --background: #ffffff;
+}
+section { 
+    --color: #ffffff;
+    --background: #ffffff;
+    opacity: 1;   
+}
+
+.select-modal {
+  --background:  #ffffff;
+  --color:  #ffffff;
+    opacity: 1;   
+}
+.select-modal ion-toolbar {
+  --background:  #ffffff;
+  --color:  #ffffff; 
+    opacity: 1;   
+}
+.select-modal ion-content {
+  --background: #ffffff;
+  --ion-item-background:  #ffffff;
+    opacity: 1;   
+}
+.select-modal ion-radio::part(label) {
+  color:  #ffffff; 
+  opacity: 1;   
+}
+.toolbar-background {
+   color:  #ffffff  !important;  
+   background: #ffffff  !important; 
+   opacity: 1 !important; 
+}
+.toolbar-container{
+   color:  #ffffff  !important;  
+   background: #ffffff  !important; 
+   opacity: 1 !important; 
+}
+
+ion-header{
+  --background:  #ffffff  !important;  
+  --color:  #ffffff !important;  
+  --opacity: 1 !important;   
+  opacity: 1 !important;  
+}
