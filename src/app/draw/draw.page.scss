@@ -1,0 +1,36 @@
+.fa {
+    font-size: 24pt;
+}
+#paint{
+    border: 1px solid gray;
+    position: relative;
+}
+
+#tmp_canvas {
+    position: relative;
+    /* top: -768px;*/
+    cursor: crosshair;
+
+}
+body, html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+.myIcon {
+    width: 43px !important;
+    height: 43px !important;
+}
+.textIcon {
+    background:none;  
+    margin-top: 10px;
+}
+.item{
+    border: none !important;
+    padding: 2px !important;
+}
+ion-content {
+    --overflow: auto; /* Or 'scroll' to always show the scrollbar */
+}

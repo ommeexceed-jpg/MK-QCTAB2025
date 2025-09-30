@@ -1,0 +1,7 @@
+{
+  "name": "QcTablet",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

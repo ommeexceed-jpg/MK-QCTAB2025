@@ -1,0 +1,61 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <div class="row">
+      <div class="col col-10">
+        <a class="myIcon ion-slategray ion-ef-2 ion-ef-2a" (click)="gone()">
+            <label>ยกเลิก</label>
+        </a>
+      </div> 
+      <div class="col ">
+        <h1 class="title">เลือกรูปสำคัญ</h1> 
+      </div>
+      <div class="col col-10">
+         <a class="myIcon ion-primary ion-ef-2 ion-ef-2a" (click)="save()">
+              <label>บันทึก</label>
+         </a>
+      </div> 
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true"> 
+     @for (image of images; track image) {
+      <div class="row img-list"  *ngIf="$index % 4 === 0" >
+        <div class="col col-25" *ngIf="$index < images.length">
+          <span style="float:right;">
+            <ion-checkbox [(ngModel)]="images[$index].important_img"  class="checkbox-topright"></ion-checkbox>
+          </span> <span>
+            <ion-img src="{{images[$index].dfd_image_path}}" width="100%" />
+            <input type="text" class="form-control mb-5" [(ngModel)]="images[$index].defect_desc">
+          </span>
+        </div>
+        <div class="col col-25" *ngIf="$index + 1 < images.length">
+          <span style="float:right;">
+            <ion-checkbox [(ngModel)]="images[$index+1].important_img" class="checkbox-topright"></ion-checkbox>
+          </span> 
+          <span>
+            <ion-img src="{{images[$index + 1].dfd_image_path}}" width="100%" />
+            <input type="text" class="form-control mb-5" [(ngModel)]="images[$index+1].defect_desc">
+          </span>
+        </div>
+        <div class="col col-25" *ngIf="$index + 2 < images.length" >
+          <span style="float:right;">
+            <ion-checkbox [(ngModel)]="images[$index+2].important_img" class="checkbox-topright"></ion-checkbox>
+          </span> 
+          <span>
+            <ion-img src="{{images[$index + 2].dfd_image_path}}" width="100%" />
+            <input type="text" class="form-control mb-5" [(ngModel)]="images[$index+2].defect_desc">
+          </span>
+        </div>
+        <div class="col col-25" *ngIf="$index + 3 < images.length">
+          <span style="float:right;">
+            <ion-checkbox [(ngModel)]="images[$index+3].important_img" class="checkbox-topright"></ion-checkbox>
+          </span> 
+          <span>
+            <ion-img src="{{images[$index + 3].dfd_image_path}}" width="100%" />
+            <input type="text" class="form-control mb-5" [(ngModel)]="images[$index+3].defect_desc">
+          </span>
+        </div>
+      </div>
+     } 
+</ion-content>

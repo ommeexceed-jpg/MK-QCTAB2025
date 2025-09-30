@@ -1,0 +1,31 @@
+<ion-header>
+    <ion-toolbar>
+        <a class="myIcon ion-slategray ion-ef-2 ion-ef-2a" (click)="gone('back')" >
+        <label class="label-button">กลับ</label>
+      </a>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+<div class="row">
+      <div class="col" style="margin-left:5px">  
+        <div class="list" style="padding:0px;" *ngFor="let defect of defects"> 
+          <a class="item" (click)="defectSel(defect)">
+            <div class="row">
+              <div class="col col-10">
+                <img src="{{defect.pin_img}}" />
+              </div>
+              <div class="col">
+                <h2><span>{{defect.pin_num}} . {{defect.defect_main_name}}</span>
+                    <span style="float:right">({{defect.point}}) {{defect.special_status == 1 ? '!' : ''}}</span>
+                </h2>
+                <p>{{defect.defect_second_name}} {{defect.defect_detail_name}}</p>
+              </div>
+            </div>
+          </a> 
+        </div>
+    </div> 
+  </div>
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

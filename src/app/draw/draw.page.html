@@ -1,0 +1,90 @@
+<ion-content [fullscreen]="true"  overflow-scroll="true">
+ 
+  <div class="row">
+      <div class="myIcon ion-secondary ion-ef-2 ion-ef-2a" >
+          <button (click)="closeEditImage(false)" class="btn b-0 br-2 mr-5" style="background:none; color:#000000;margin-top: 6px;">
+            <i class="fa icon-arrow-left"></i>
+          </button> 
+      </div>
+      <div class="myIcon" [style.background-color]="toolColor" [style.color]="toolColor">
+        <button class="btn b-0 br-2 mr-5 textIcon jscolor{valueElement:'chosen-value', onFineChange:'setTextColor(this)'}">color</button>
+      </div>
+      <div class="myIcon ion-info ion-ef-2 ion-ef-2a" >
+          <button id="tool-size"  class="btn b-0 br-2 mr-5 textIcon">
+            No.1
+          </button>   
+          <ion-popover trigger="tool-size" [dismissOnSelect]="true" > 
+            <ng-template>
+                <ion-content>
+                    <ion-list>
+                        <ion-item [button]="true" [detail]="false" (click)="setPenSize(1)">No. 1</ion-item>
+                        <ion-item [button]="true" [detail]="false" (click)="setPenSize(2)">No. 2</ion-item> 
+                        <ion-item [button]="true" [detail]="false" (click)="setPenSize(3)">No. 3</ion-item> 
+                    </ion-list>
+                </ion-content>
+            </ng-template>
+          </ion-popover>
+      </div>
+      <div class="myIcon ion-primary ion-ef-2 ion-ef-2a" >
+          <button id="tool-brush" (click)="selectTool('brush')"  class="btn b-0 br-2 mr-5" style="background:none; color:#ffff00;margin-top: 6px;" >
+              <i class="fa icon-pencil"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-primary ion-ef-2 ion-ef-2a" >
+          <button id="tool-line" (click)="selectTool('line')" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-long-arrow-right"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-primary ion-ef-2 ion-ef-2a" >
+          <button id="tool-rectangle" (click)="selectTool('rectangle')" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-stop"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-primary ion-ef-2 ion-ef-2a" >
+          <button id="tool-ellipse"  (click)="selectTool('ellipse')" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-circle"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-primary ion-ef-2 ion-ef-2a" >
+          <button id="tool-text"  (click)="selectTool('text')" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-font"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-primary ion-ef-2 ion-ef-2a" >
+          <button id="tool-eraser"  (click)="selectTool('eraser')" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-eraser"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-primary ion-ef-2 ion-ef-2a" >
+          <button id="tool-select" (click)="selectTool('select')" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-location-arrow"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-default ion-ef-2 ion-ef-2a" >
+          <button (click)="undo()" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-arrow-left"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-default ion-ef-2 ion-ef-2a" >
+          <button (click)="redo()" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+              <i class="fa icon-arrow-right"></i>
+          </button> 
+      </div>
+      <div class="myIcon ion-default ion-ef-2 ion-ef-2a" >
+          <button (click)="trash()" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;" >
+            <i class="fa icon-trash"></i>
+          </button>
+      </div>
+      <div class="myIcon ion-success ion-ef-2 ion-ef-2a" >
+          <button (click)="saveImage()" class="btn b-0 br-2 mr-5" style="background:none; color:#ffffff;margin-top: 6px;"  >
+              <i class="fa icon-save"></i>
+          </button>
+      </div>  
+  </div>  
+ 
+  <div style="height: 100%;">
+    <div id="paint" style="height: 100%;">
+    </div>
+  </div> 
+
+</ion-content>

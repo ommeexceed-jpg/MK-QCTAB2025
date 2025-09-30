@@ -1,0 +1,22 @@
+<ion-content>
+<div class="row">
+      <div class="col" style="margin-left:5px">  
+        <div class="list" style="padding:0px;" *ngFor="let plan of plans"> 
+          <a class="item" (click)="planSel(plan)">
+            <div class="row">
+              <div class="col col-20">
+                <img src="{{plan.model_img_path}}" />
+              </div>
+              <div class="col">
+                <h2>{{plan.model_code}}</h2>
+                <p>รูป {{plan.floor}}</p>
+              </div>
+            </div>
+          </a> 
+        </div>
+    </div> 
+  </div>
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

@@ -1,0 +1,51 @@
+.fa {
+    font-size: 24pt;
+}
+#paint{
+    border: 1px solid gray;
+    position: relative;
+}
+
+#tmp_canvas {
+    position: relative; 
+    cursor: crosshair; 
+}
+body, html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+.title{
+    text-align: center;
+}
+.label-button{
+    margin-top:15px; font-size:11pt;
+}
+.myIcon.ion-primary {
+    text-decoration:none !important;
+    padding-top: 12px;
+} 
+.myIcon.ion-slategray {
+    text-decoration:none !important;
+    padding-top: 12px;
+} 
+.row{
+    padding: 0px !important;
+}
+.list{
+   margin-top:5px !important;max-width:96%;left:2%
+}
+
+.item{
+    padding: 2px !important;
+    --inner-border-width: 0px !important
+} 
+
+.pass-bg {
+      background-color: #5cb85c !important;
+}
+.notpass-bg {
+    background-color: #ef473a !important;
+}

@@ -1,0 +1,96 @@
+div.iBannerFix{ 
+    position:relative; 
+    margin:0 auto;
+}
+.panel-group {
+margin:0px;
+}
+.panel .panel-heading .panel-title > a {
+  padding: 0px;
+}
+.btn{
+  width:90px;
+}
+.col-sm-9 ,.col-sm-1 {
+  padding:0px;
+}
+.panel.panel-transparent .panel-heading .panel-title > a {
+  padding:0px;
+} 
+.dashboard-stat {
+  margin-bottom: 25px;
+  display: block;
+  height: 100px;
+}
+.dashboard-stat.blue {
+  background-color: #27a9e3;
+}
+.dashboard-stat.green {
+  background-color: #28b779;
+}
+.dashboard-stat.purple {
+  background-color: #852b99;
+}
+
+.dashboard-stat .visual {
+  width: 80px;
+  height: 80px;
+  display: block;
+  float: left;
+  padding-top: 10px;
+  padding-left: 15px;
+}
+.dashboard-stat .visual i {
+  font-size: 65px;
+  color: #fff;
+}
+.dashboard-stat .details {
+  float: right;
+  padding-right: 10px;
+}
+.dashboard-stat .details .number {
+  padding-top: 25px;
+  text-align: right;
+  font-size: 34px;
+  letter-spacing: -1px;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.dashboard-stat .details .desc {
+  text-align: right;
+  font-size: 16px;
+  letter-spacing: 0px;
+  font-weight: 300;
+  color: #fff;
+}
+.dashboard-stat .more i {
+  margin-top: 4px;
+  float: right;
+}
+
+.darkCyan {
+  background: #42bdc2;
+}
+.orange {
+  background: #ff8a3c;
+}
+
+.item-desh {
+  padding: 10px 0px;
+  margin: 10px;
+  color: #FFF;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  border-radius: 3px;
+  text-align: center;
+}
+.item-desh h3 {
+  font-size: 24px;
+  font-weight: 300;
+  margin: 5px 0 0;
+  color: #FFF;
+}
+.item-desh ion-img { 
+  height: 200px !important;
+}

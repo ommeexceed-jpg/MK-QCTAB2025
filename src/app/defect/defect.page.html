@@ -1,0 +1,54 @@
+<div class="defect-menu">
+  <span style="padding-right: 80px;">
+  <ul class="list-inline">
+    <li class="dropdown goPlanlist" uib-dropdown>
+       <a class="myIcon {{pageQ3.scoreCss}} ion-ef-2 ion-ef-2a dropdown-toggle"  uib-dropdown-toggle>
+          <label  [ngStyle]="pageQ3.scoreShowCs">{{pageQ3.scoreShow}}<i class="{{pageQ3.scoreWarn}}"></i></label>
+       </a>
+    </li>
+  </ul>
+</span>
+<span class="margin-right:10px;">
+  <ul class="nav-right pull-right list-inline"> 
+      <li class="dropdown goPlanlist" uib-dropdown>
+          <a class="myIcon ion-primary ion-ef-2 ion-ef-2a dropdown-toggle"  (click)="gone('pjsign')" uib-dropdown-toggle>
+            <label style="margin-top:15px; font-size:11pt important!;">  <i class="icon-pencil"></i></label>
+          </a>
+      </li>
+      <li class="dropdown goPlanlist" uib-dropdown>
+          <a class="myIcon ion-primary ion-ef-2 ion-ef-2a dropdown-toggle"  (click)="gone('defectcheck')" uib-dropdown-toggle>
+            <label style="margin-top:15px; font-size:11pt;">  <i class="icon-ok-circle"></i></label>
+          </a>
+      </li>
+      <li class="dropdown users" uib-dropdown> 
+          <a class="myIcon ion-primary ion-ef-2 ion-ef-2a dropdown-toggle" (click)="gone('plan')" uib-dropdown-toggle>
+              <label style="margin-top:15px; font-size:11pt;">แปลน</label>
+          </a>   
+      </li>
+      <li class="dropdown defect" id="dfdPinList" uib-dropdown>
+          <a class="myIcon ion-primary ion-ef-2 ion-ef-2a dropdown-toggle"  (click)="gone('defectlist')"  uib-dropdown-toggle>
+              <label style="margin-top:15px; font-size:11pt;">รายการ</label>
+          </a>
+      </li>
+      <li class="dropdown goPlanlist" uib-dropdown>
+          <a class="myIcon ion-primary ion-ef-2 ion-ef-2a dropdown-toggle" (click)="gone('dash')" uib-dropdown-toggle>
+                <!-- <i class="fa fa-times"></i> -->
+                <label style="margin-top:15px; font-size:10pt;">ย้อนกลับ</label>
+          </a>
+      </li>
+    </ul>
+  </span>
+</div>
+<div class="page page-core page-full" >
+
+    <div class=" bg-white text-center" style="opacity: 0.97; clear:both;   width:100%!important">
+        <div data-tap-disabled="true">
+            <div [ngStyle]="{'height':windowsHeight,'width':'100%'}"
+              leaflet
+              (leafletClick) = "onAddMarker($event)"
+              (leafletMapReady)="onMapReady($event)" 
+              ></div>  
+        </div> 
+    </div> 
+ 
+</div> 

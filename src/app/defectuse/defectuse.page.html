@@ -1,0 +1,91 @@
+<ion-content [fullscreen]="true">
+ <div class="row">
+    <div class="col col-10">
+        <div class="tp buttons">
+            <a class="myIcon ion-danger ion-ef-2 ion-ef-2a" [hidden]="!isDel"  (click)="del_def()" style="margin-right:0px!important;">
+                <i class="fa icon-trash"></i>
+            </a>
+        </div>
+    </div>
+    <div class="col" style="text-align: center;">
+     <h1>รูปที่ {{floor}}  หมุด {{pin_num}}</h1>
+    </div>
+    <div class="col col-20">
+        <div class="tp buttons">
+            <a class="myIcon ion-primary ion-ef-2 ion-ef-2a" (click)="save_def()" style="margin-right:20px!important;">
+                <label style="margin-top:15px; font-size:11pt;">บันทึก</label>
+            </a>
+            <a class="myIcon ion-primary ion-ef-2 ion-ef-2a" (click)="gone('defect',undefined)">
+                <label style="margin-top:15px; font-size:11pt;">หน้าผัง</label>
+            </a>
+        </div>
+    </div>
+  </div>
+  <div class="container bg-white text-center">
+    <div class="row">
+          <div class="col left-panel">
+            <section class="tile tile-simple" style="width:98%;">
+                <div class="tile-widget">
+                    <p><strong>รายการแก้ไข *</strong></p>
+                </div>
+                <div class="tile-footer">
+                    <div class="form-group" style="margin-top:5px;" data-tap-disabled="true">
+
+                    <ion-select [(ngModel)]="def.dfmSel"  interface="modal" (ngModelChange)="getDefectSecond()"  placeholder="- ลักษณะงานหลัก *-"> 
+                        <ion-select-option value="">- ลักษณะงานหลัก *-</ion-select-option>
+                        <ion-select-option  *ngFor="let dfm of dfmList" value="{{dfm.defect_main_id}}">{{dfm.defect_main_name}}</ion-select-option> 
+                    </ion-select> 
+
+                    <ion-select [(ngModel)]="def.dfsSel" id="dfsDropdown"interface="modal" (ngModelChange)="getDefectDetail()"  placeholder="- ลักษณะงานรอง -">    
+                        <ion-select-option value="">- ลักษณะงานรอง -</ion-select-option>
+                        <ion-select-option *ngFor="let dfs of dfsList" value="{{dfs.defect_second_id}}">{{dfs.defect_second_name}}</ion-select-option> 
+                    </ion-select> 
+
+                    <ion-select [(ngModel)]="def.dfdSel" interface="modal" placeholder="- ลักษณะการประเมิน -"> 
+                        <ion-select-option value="">- ลักษณะการประเมิน -</ion-select-option>
+                        <ion-select-option *ngFor="let dfd of dfdList"  value="{{dfd.defect_detail_id}}">{{dfd.defect_detail_name}}</ion-select-option> 
+                    </ion-select> 
+                    
+                    <ion-select [(ngModel)]="def.locationSel" interface="modal" placeholder="- พื้นที่ -"> 
+                        <ion-select-option value="">- พื้นที่ -</ion-select-option>
+                        <ion-select-option *ngFor="let loc of locationList"  value="{{loc.location_id}}">{{loc.location_name}}</ion-select-option>  
+                    </ion-select> 
+
+                    <textarea [(ngModel)]="def.defectDesc" style="width: 100%;" class="form-control mb-5" name="" id="" cols="30" rows="4" placeholder="หมายเหตุ" delegate-handle="comentScroll"></textarea>
+
+                    <ion-select [(ngModel)]="def.statusSel" interface="modal" placeholder="- สถานะ -"> 
+                        <ion-select-option value="">- สถานะ -</ion-select-option>
+                        <ion-select-option *ngFor="let st of statusList"  value="{{st.value}}">{{st.label}}</ion-select-option>   
+                    </ion-select> 
+                   
+                    </div>
+
+                </div>
+            </section>
+          </div>
+          <div class="col right-panel">
+            <section class="tile tile-simple">
+                <div class="tile-widget">
+                    <p><strong>เพิ่มรูปรายการแก้ไข </strong></p>
+                </div>
+                <div class="tile-body box-img">
+                    <a class="myIcon ion-warning ion-ef-2 ion-ef-1a" (click)="takePhoto(2)" style="width:30px; height:30px; position:absolute; margin:25px;">
+                          <i class="icon-picture" style="font-size:20px; line-height: 29px;"></i>
+                    </a>
+                    <a class="myIcon ion-warning ion-ef-2 ion-ef-1a" (click)="editImage()" style="width:30px; height:30px; left:110px; position:absolute; margin-top:25px;">
+                          <i class="icon-pencil" style="font-size:20px; line-height: 29px;"></i>
+                    </a>
+                    <a class="myIcon ion-warning ion-ef-2 ion-ef-1a" (click)="deletePhoto()" style="width:30px; height:30px; right:10px;position:absolute; margin:25px 35px;">
+                          <i class=" icon-trash" style="font-size:20px; line-height: 29px;"></i>
+                    </a>
+
+                    <a class="myIcon ion-warning ion-ef-2 ion-ef-1a"  (click)="undoPhoto()" style="width:30px; height:30px; right:65px;position:absolute; margin:25px 45px;">
+                          <i class="icon-undo" style="font-size:20px; line-height: 29px;"></i>
+                    </a> 
+                    <img id="imgBefore" src="{{def.imgBeforeURI}}" (click)="takePhoto(1)" style="width:450px;height:270px" />
+                </div>
+            </section>
+        </div>
+    </div>
+  </div>
+</ion-content>

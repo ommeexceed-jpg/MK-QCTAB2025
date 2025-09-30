@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">QcTablet</string>
+    <string name="title_activity_main">QcTablet</string>
+    <string name="package_name">qc.pin.ionic</string>
+    <string name="custom_url_scheme">qc.pin.ionic</string>
+</resources>

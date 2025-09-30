@@ -1,0 +1,62 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button text="กลับ" icon="caret-back"></ion-back-button>
+      </ion-buttons> 
+    </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true" scroll="true">
+     <div class="row">
+       <div class="col col-50" style="margin-left:5px">
+         <h3><i class="icon-ok-sign"></i> ตรวจเอกสาร PJ</h3>
+       </div>
+       <div class="col">
+         <h3><i class="icon-bullhorn"></i> ข้อมูล PJ Request</h3>
+       </div>
+     </div>
+    <div class="row">
+      <div class="col col-50" style="margin-left:5px">  
+          <div class="list" style="padding:0px;" *ngFor="let req_hd of req.req_h"> 
+            <a class="item" (click)="getPjDetail(req_hd)">
+              <div class="row">
+                <div class="col col-20">
+                  <img src="{{req.imgUrl+req_hd.pre_reqimg_path}}" />
+                </div>
+                <div class="col">
+                  <h2>โครงการ {{req_hd.project_desc}}</h2>
+                  <p>จำนวน: {{req_hd.request_unit}}</p>
+                  <p>โดย: {{req_hd.request_by}}</p>
+                  <p>วันที่นัด: {{req_hd.confirm_date}}</p>
+                </div>
+              </div>
+            </a> 
+          </div>
+      
+      </div>
+      <div class="col col-50" style="margin-left:10px" *ngIf="req.project_desc!=undefined">
+ 
+            <p><strong>โครงการ :</strong> {{req.project_desc}}</p>
+            <p><strong>จำนวน:</strong> {{req.request_unit}}</p>
+            <p><strong>ผู้ดูแล:</strong> {{req.assign.assign_by}}</p>
+
+            <ion-list class="list" *ngFor="let req_dd of req.req_d">
+              <ion-item class="list-item">
+                <ion-checkbox class="list-item-checkbox" labelPlacement="end" [(ngModel)]="req.checkItems[req_dd.request_dt_id]">
+                  <p> {{req_dd.unit_code}} , {{req_dd.q_name}}</p>
+                </ion-checkbox>
+              </ion-item>
+            </ion-list>
+ 
+          <div class="row-btn">
+            <button class="button button-balanced"  (click)="downloadDetail()">
+               <i class="icon icon-ok"></i> ดาวน์โหลด
+            </button>
+          </div>
+
+      </div>
+    </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

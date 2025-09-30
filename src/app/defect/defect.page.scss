@@ -1,0 +1,23 @@
+.leaflet-control-zoom ,.leaflet-bar ,.leaflet-control{
+    display: none;
+}
+.list-inline{
+  display: flex;
+  align-items: center;
+}
+.list-inline .dropdown{
+  display: flex;
+  align-items: center;
+}
+.defect-menu{
+  margin-top: 15px;
+  margin-right: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+.myIcon {
+  padding-top: 12px;
+  text-decoration: none;
+} 
+
+

@@ -1,0 +1,38 @@
+<ion-header [translucent]="true">
+  <ion-toolbar> 
+    <div class="row">
+      <div class="col col-10">
+        <a class="myIcon ion-slategray ion-ef-2 ion-ef-2a" (click)="gone('back')" >
+          <label class="label-button">ยกเลิก</label>
+        </a>
+      </div> 
+      <div class="col ">
+        <h1 class="title">รายการประเมิน Cheklist</h1> 
+      </div>
+      <div class="col col-10">
+        <a class="myIcon ion-primary ion-ef-2 ion-ef-2a" (click)="saveCheckDFS()" >
+          <label class="label-button">บันทึก</label>
+        </a>
+      </div> 
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="list"  *ngFor="let dfm of defectMains"> 
+    <div class="item item-divider">
+        {{dfm.defect_main_name}}
+    </div>
+    <ion-list>
+      <ion-item class="noline"  *ngFor="let item of dfm.dfs">      
+        <ion-checkbox class="list-item-checkbox" labelPlacement="end"  [(ngModel)]="item.check_status">
+          <p> {{item.defect_second_name}} </p>
+        </ion-checkbox>
+      </ion-item> 
+    </ion-list>
+  </div>
+</ion-content>
+
+
+ 
+

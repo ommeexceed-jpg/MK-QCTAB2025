@@ -1,0 +1,78 @@
+.scrollVertical {
+  position: absolute !important;
+  top: 50px !important;
+  bottom: 0;
+  left: 0 !important;
+  width: 49%;
+}
+.scrollVerticalR {
+
+  bottom: 0;
+  right: 0 !important;
+}
+
+
+
+.item-checkbox{
+  border: none;
+  /*margin-top:-14px;*/
+}
+
+.scroll > .list{
+  margin-bottom: 0px;
+}
+
+
+.item-checkbox .checkbox{
+  margin-top:-14px!important;
+  cursor: pointer;
+}
+
+.row-btn{
+  padding: 10px;
+  width: 95%;
+  background: gainsboro;
+  text-align: center;
+}
+
+.col > h3{
+  padding: 5px;
+  background-color: rgb(0,94,164);;
+  color:white;
+}
+
+.list {
+  border: none !important;
+  padding: 0px !important;   
+  margin-bottom: 0px !important;
+}
+.row{
+    padding: 0px !important;
+}
+
+.list-item {
+  border: none !important;
+  padding: 2px !important;   
+}
+.list-item-checkbox{ 
+  padding: 0px !important;  
+  margin: 0px !important;
+  height: 28px !important;
+}
+/* iPhone 5 e 6 LANDSCAPE */
+@media only screen and (min-device-width: 568px) {
+  .kiosk-item {
+    display: inline-block;
+    vertical-align: top;
+    width: 33.3333%;
+  }
+}
+/* TABLET */
+@media only screen and (min-device-width: 768px) {
+  .kiosk-item {
+    width: 25%;
+  }
+  .tp{
+    margin-top: 20px !important;
+  }
+}

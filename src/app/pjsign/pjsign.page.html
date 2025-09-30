@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar> 
+    <div class="row">
+      <div class="col col-10">
+        <a class="myIcon ion-danger ion-ef-2 ion-ef-2a" (click)="delPjSign()">
+         <i class="fa icon-trash"></i>
+        </a> 
+      </div> 
+      <div class="col ">
+        <h1 class="title">ลงชื่อผู้รับทราบการตรวจสอบ</h1> 
+      </div>
+      <div class="col col-20">
+        <a class="myIcon ion-primary ion-ef-2 ion-ef-2a" (click)="savePjSign()" >
+          <label class="label-button">บันทึก</label>
+        </a>
+        <a class="myIcon ion-slategray ion-ef-2 ion-ef-2a"  (click)="gone('back')">
+          <label style="margin-top:15px; font-size:11pt;">ปิด</label>
+        </a>
+      </div> 
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="list"> 
+      <div class="row" [ngClass]="{'pass-bg': scoreColor, 'notpass-bg': !scoreColor}">
+        <span style="width: 100%;color: #fff;" class="input-label"> <B>คะแนน {{scoreShow}} {{scoreWarn}} </B></span>
+      </div> 
+    <label class="item item-input">
+        <span class="input-label">ผู้รับทราบการตรวจสอบ</span>
+        <input type="text" [(ngModel)]="sign.checked_by">
+    </label>
+    <label class="item item-input">
+        <span class="input-label">หมายเหตุ</span>
+        <input type="text" [(ngModel)]="sign.checked_sign_desc">
+    </label> 
+  </div>
+  <div id="paintTitle" style="height:100%;width:100%;border:solid;background-color:#fff;"> </div>
+</ion-content>
