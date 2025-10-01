@@ -70,7 +70,7 @@ export class InitPage implements OnInit {
   async initDatabase() {
     //console.log(">> Start initDatabase");
     //fortest
-    //await this.database.dropSchema(); 
+    // await this.database.dropSchema(); 
     await this.database.createSchema();
 
     //console.log(">> End initDatabase");
@@ -154,7 +154,7 @@ export class InitPage implements OnInit {
     if(defects !== undefined && defects.data !== undefined && defects.data.length>0) { 
       //console.log(">> insertDefectMaster");
       await this.database.insertDefectMaster(defects.data);      
-      this.point+=1;   
+      this.point+=10;   
       this.updateProgress();     
       _callback();
     }
@@ -172,7 +172,7 @@ export class InitPage implements OnInit {
     if(locations !== undefined && locations.loc !== undefined && locations.loc.length>0) {  
       //console.log(">> insertLocationMaster");
       await this.database.insertLocationMaster(locations.loc);      
-      this.point+=1;   
+      this.point+=2;   
       this.updateProgress();     
       isDone = true;       
     }
@@ -180,7 +180,7 @@ export class InitPage implements OnInit {
     if(locations !== undefined && locations.dfl !== undefined && locations.dfl.length>0) { 
       //console.log(">> insertDefectLocationMaster"); 
       await this.database.insertDefectLocationMaster(locations.dfl);      
-      this.point+=1;   
+      this.point+=4;   
       this.updateProgress();     
       isDone = true;       
     }
@@ -253,14 +253,25 @@ export class InitPage implements OnInit {
     
     if(results !== undefined && results.data !== undefined && results.data.length>0) {  
        //console.log(">> insertQuestionareDetailMaster");
-       await this.database.insertQuestionareDefectMaster(results.data);      
-       this.point+=1;   
-       this.updateProgress();  
-       _callback(); 
+       await this.bulkInsertQuestionareDefect(results.data, 0, _callback);   
     }
     else{
       _callback();
     } 
+  }
+
+  async bulkInsertQuestionareDefect(results:any,iAction:number,_callback:any){
+    const maxRows = 4000;
+    // console.log(results.length + " bulkInsertQuestionarePoint >>> ",iAction) 
+    if(iAction < results.length){
+      await this.database.insertQuestionareDefectMaster(results, iAction, maxRows);      
+      this.point+=3;   
+      this.updateProgress();  
+      await this.bulkInsertQuestionareDefect(results, maxRows+iAction, _callback);
+    }
+    else{
+      _callback();
+    }
   }
 
   async syncQuestionarePoint(){     
@@ -279,17 +290,28 @@ export class InitPage implements OnInit {
     //console.log(">> invokeQuestionarePoint questionare_id: "+questionare_id+" version_key_id: "+version_key_id);
     const results = await this.apiMaster.invokeQuestionarePoint(questionare_id,version_key_id);   
     
-    if(results !== undefined && results.data !== undefined && results.data.length> 0 ) {  
+    if(results !== undefined && results.data !== undefined && results.data.length > 0 ) {  
        //console.log(">> insertQuestionarePointMaster");
-       await this.database.insertQuestionarePointMaster(results.data);      
-       this.point+=1;   
-       this.updateProgress();  
-       _callback(); 
+       await this.bulkInsertQuestionarePoint(results.data, 0, _callback);  
     }
     else{
       _callback();
     } 
   } 
+
+  async bulkInsertQuestionarePoint(results:any,iAction:number,_callback:any){
+    const maxRows = 6000;
+    // console.log(results.length + " bulkInsertQuestionarePoint >>> ",iAction ) 
+    if(iAction < results.length){
+      await this.database.insertQuestionarePointMaster(results, iAction, maxRows);      
+      this.point+=4;   
+      this.updateProgress();  
+      await this.bulkInsertQuestionarePoint(results, maxRows+iAction, _callback);
+    }
+    else{
+      _callback();
+    }
+  }
 
   updateProgress(){
     if(this.point <= 98){

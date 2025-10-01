@@ -11,7 +11,8 @@ import { FileUtil } from '../utils/file.util';
 import { DatabaseService } from '../services/database.service';
 import { AlertComponent } from '../component/alert.component';
 import { environment } from 'src/environments/environment';
-import { LoadingComponent } from '../component/loading.component';
+import { LoadingComponent } from '../component/loading.component'; 
+import { ApiMasterService } from '../services/api.master.service'; 
 
 @Component({
   selector: 'app-pjlist',
@@ -26,6 +27,7 @@ export class PjlistPage implements OnInit {
   userProfile:any={}
 
   constructor(private apiAudit: ApiAuditService
+    ,private apiMaster: ApiMasterService    
     ,private stringUtil:StringUtil
     ,private fileUtil:FileUtil
     ,private alertComponent:AlertComponent
@@ -89,7 +91,8 @@ export class PjlistPage implements OnInit {
 
         if(response != undefined && response.m != undefined &&response.m.length>0){
           this.loading.showSaving();
-          await this.savePjRequest(response);          
+          await this.savePjRequest(response);       
+          await this.syncQuestionare(); 
           this.loading.dismiss();
 
           await this.apiAudit.lockDownload(guid,this.userProfile.user_code);
@@ -104,6 +107,104 @@ export class PjlistPage implements OnInit {
       this.alertComponent.presentMsgWarn('กรุณาเลือกรายการที่ต้องการดาว์นโหลด!'); 
     }
   }
+
+  async syncQuestionare(){ 
+    const missQuestionare  = await this.database.getMissQuestionare();
+    // console.log("syncQuestionare ",JSON.stringify(missQuestionare));
+
+    if(missQuestionare!=undefined && missQuestionare.length>0){
+   
+      await missQuestionare.reduce((promiseChain: Promise<any>, item:any) => {
+          return promiseChain.then(() => new Promise(async (resolve) => {  
+            
+            const questioare = await this.installQuestionare(item);  
+      
+            if(questioare !== undefined && questioare.length>0) {  
+              
+              await this.installQuestionareDetail(item);  
+              await this.installQuestionareDefect(item); 
+              await this.installQuestionarePoint(questioare[0].questionare_id,item.version_key_id,resolve); 
+             
+            }
+           
+          }));
+      }, Promise.resolve());  
+    }  
+   
+  }
+
+  /************************  questionare copy from init page */
+  async installQuestionare(item:any){
+    var isDone = false;
+    //console.log(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ");
+    // console.log(">> invokeQuestionareByVersion");
+    const results = await this.apiMaster.invokeQuestionareByVersion(item.version_key_id);    
+ 
+    if(results !== undefined && results.qnv !== undefined && results.qnv.length>0) {  
+      // console.log(">> insertQuestionareVersionMaster");
+      await this.database.insertQuestionareVersionMaster(results.qnv);      
+    }
+    return results.qnv ;
+  }
+
+  async installQuestionareDetail(item:any){
+    var isDone = false;
+    //console.log(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ");
+    // console.log(">> invokeQuestionareDetail");
+    const results = await this.apiMaster.invokeQuestionareDetailByVersion(item.version_key_id);    
+    if(results !== undefined && results.data !== undefined && results.data.length>0) {  
+      // console.log(">> insertQuestionareDetailMaster");
+      await this.database.insertQuestionareDetailMaster(results.data);       
+      isDone = true;       
+    } 
+    return isDone;
+  } 
+
+  async installQuestionareDefect(item:any){    
+    //console.log(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ");
+    // console.log(">> invokeQuestionareDefect version_key_id: "+ item.version_key_id);
+    const results = await this.apiMaster.invokeQuestionareDefect(item.version_key_id);   
+    
+    if(results !== undefined && results.data !== undefined && results.data.length>0) {  
+      //  console.log(">> insertQuestionareDetailMaster");
+       await this.bulkInsertQuestionareDefect(results.data, 0);   
+    }
+  }
+
+  async bulkInsertQuestionareDefect(results:any,iAction:number){
+    const maxRows = 4000;
+    // console.log(results.length + " bulkInsertQuestionarePoint >>> ",iAction) 
+    if(iAction < results.length){
+      await this.database.insertQuestionareDefectMaster(results, iAction, maxRows);    
+      await this.bulkInsertQuestionareDefect(results, maxRows+iAction);
+    } 
+  }
+ 
+  async installQuestionarePoint(questionare_id:string,version_key_id:string,_callback:any){    
+    //console.log(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ");
+    //console.log(">> invokeQuestionarePoint questionare_id: "+questionare_id+" version_key_id: "+version_key_id);
+    const results = await this.apiMaster.invokeQuestionarePoint(questionare_id,version_key_id);   
+    
+    if(results !== undefined && results.data !== undefined && results.data.length > 0 ) {  
+       //console.log(">> insertQuestionarePointMaster");
+       await this.bulkInsertQuestionarePoint(results.data, 0, _callback);  
+    }
+    
+  } 
+
+  async bulkInsertQuestionarePoint(results:any,iAction:number,_callback:any){
+    const maxRows = 6000;
+    // console.log(results.length + " bulkInsertQuestionarePoint >>> ",iAction ) 
+    if(iAction < results.length){
+      await this.database.insertQuestionarePointMaster(results, iAction, maxRows);  
+      await this.bulkInsertQuestionarePoint(results, maxRows+iAction, _callback);
+    }
+    else{
+      _callback();
+    }
+  }
+/************************* questionare */
+
 
   async savePjRequest(response:any){
 

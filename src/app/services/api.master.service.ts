@@ -95,8 +95,31 @@ export class ApiMasterService {
     const response = this.hanndelNetwork(await CapacitorHttp.post(options)); 
     return response; 
   }
+
+  async invokeQuestionareByVersion(version_key_id:any){     
+    let playload = JSON.stringify({g:this.stringUtil.getUniqueId(4),version_key_id:version_key_id});
+    const options: HttpOptions = {
+      url :environment.apiUrl + '/TabV2Master/getQuestionare',
+      headers: this.stringUtil.getHttpHeaders(),
+      data: playload,
+    };      
+    //console.log("invokeQuestionare : ",JSON.stringify(options));
+    const response = this.hanndelNetwork(await CapacitorHttp.post(options)); 
+    return response; 
+  }
   async invokeQuestionareDetail(){     
     let playload = JSON.stringify({g:this.stringUtil.getUniqueId(4)});
+    const options: HttpOptions = {
+      url :environment.apiUrl + '/TabV2Master/getQuestionareDetail',
+      headers: this.stringUtil.getHttpHeaders(),
+      data: playload,
+    };      
+    //console.log("invokeQuestionareDetail : ",JSON.stringify(options));
+    const response = this.hanndelNetwork(await CapacitorHttp.post(options)); 
+    return response; 
+  }
+  async invokeQuestionareDetailByVersion(version_key_id:any){     
+    let playload = JSON.stringify({g:this.stringUtil.getUniqueId(4),version_key_id:version_key_id});
     const options: HttpOptions = {
       url :environment.apiUrl + '/TabV2Master/getQuestionareDetail',
       headers: this.stringUtil.getHttpHeaders(),

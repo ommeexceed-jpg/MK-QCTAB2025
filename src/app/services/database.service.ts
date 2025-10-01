@@ -210,114 +210,176 @@ export class DatabaseService {
     await this.db.execute(query).then(()=>_callback());
   }
   //----- location ---//
-  async insertLocationMaster(locations: any){ 
-    await locations.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertLocation(item, resolve);  
-        }));
-    }, Promise.resolve()); 
-  } 
-  async insertLocation(item: {location_id:any;location_name: any}, _callback:any){
+  async insertLocationMaster(locations: any ){
     var query = "INSERT INTO th_QC_Location  (location_id, location_name)  VALUES ";
-    query += "("+item.location_id+",'"+ this.stringUtil.replaceSpicalSymbol(item.location_name) +"');";
-    await this.db.execute(query).then(()=>_callback());
-  }
-  //----- defect location ---//
-  async insertDefectLocationMaster(locations: any){ 
-    await locations.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertDefectLocation(item, resolve);  
-        }));
-    }, Promise.resolve()); 
+    var count =0;
+    
+    for(let i= 0;i< locations.length; i++ ){ 
+      query += "("+locations[i].location_id+",'"+ this.stringUtil.replaceSpicalSymbol(locations[i].location_name) +"')";
+
+      if(i==locations.length-1){ 
+        query += ";";
+      }
+      else{          
+        query += ",";
+      } 
+      count = count+1;
+    }
+    await this.db.execute(query);  
   } 
-  async insertDefectLocation(item: {dfm_loc_id:any;location_id:any;defect_main_id: any}, _callback:any){
+  //----- defect location ---//  
+  async insertDefectLocationMaster(locations: any ){
     var query = "INSERT INTO td_QC_DefectLocation  (dfm_loc_id,location_id,defect_main_id)  VALUES ";
-    query += "("+item.dfm_loc_id +","+item.location_id+","+item.defect_main_id +");";
-    await this.db.execute(query).then(()=>_callback());
+    var count =0;
+    
+    for(let i= 0;i< locations.length; i++ ){  
+      query += "("+locations[i].dfm_loc_id +","+locations[i].location_id+","+locations[i].defect_main_id +")";
+
+      if(i==locations.length-1){ 
+        query += ";";
+      }
+      else{          
+        query += ",";
+      } 
+      count = count+1;
+    }
+    await this.db.execute(query);  
   } 
   //----- qwork ---//
-  async insertQWorkMaster(locations: any){
-    await locations.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertQWork(item, resolve);  
-        }));
-    }, Promise.resolve()); 
-  } 
-  async insertQWork(item: {q_id:any;q_name:any;}, _callback:any){
+  async insertQWorkMaster(locations: any ){
     var query = "INSERT INTO th_QC_QWork (q_id,q_name)  VALUES ";
-    query += "("+item.q_id +",'"+ this.stringUtil.replaceSpicalSymbol(item.q_name) +"');";
-    await this.db.execute(query).then(()=>_callback());
-  }
-  //----- questionare ---//
-  async insertQuestionareMaster(results: any){
-    await results.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertQuestionare(item, resolve); 
-        }));
-    }, Promise.resolve()); 
-  } 
-  async insertQuestionare(item: {questionare_id:any;questionare_name:any;total_score:any;pass_score:any;pass_modify_score:any;}, _callback:any){
-    var query = "INSERT INTO th_QC_Questionare  (questionare_id, questionare_name,total_score,pass_score,pass_modify_score)  VALUES ";
-    query += "("+item.questionare_id +",'"+ this.stringUtil.replaceSpicalSymbol(item.questionare_name) +"',"+item.total_score+","+item.pass_score+","+item.pass_modify_score+");";
-    await this.db.execute(query).then(()=>_callback());
-  }
+    var count =0;
+    
+    for(let i= 0;i< locations.length; i++ ){  
+      query += "("+locations[i].q_id +",'"+ this.stringUtil.replaceSpicalSymbol(locations[i].q_name) +"')";
 
-  //----- questionare version ---//
-  async insertQuestionareVersionMaster(results: any){
-    await results.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertQuestionareVersion(item, resolve); }));
-    }, Promise.resolve()); 
+      if(i==locations.length-1){ 
+        query += ";";
+      }
+      else{          
+        query += ",";
+      } 
+      count = count+1;
+    }
+    await this.db.execute(query);  
   } 
-  async insertQuestionareVersion(item: {version_key_id:any;questionare_id:any;q_id:any;}, _callback:any){
-    var query = "INSERT INTO td_QC_QuestionareVersion  (version_key_id,questionare_id,q_id) VALUES ";
-    query += "("+item.version_key_id +","+item.questionare_id+","+item.q_id+");";
-    await this.db.execute(query).then(()=>_callback());
-  }
+  //----- questionare ---//
+  async insertQuestionareMaster(results: any ){
+    var query = "INSERT INTO th_QC_Questionare  (questionare_id, questionare_name,total_score,pass_score,pass_modify_score)  VALUES ";    
+    var count =0;
+    
+    for(let i= 0;i< results.length; i++ ){        
+      query += "("+results[i].questionare_id +",'"+ this.stringUtil.replaceSpicalSymbol(results[i].questionare_name) +"',"+results[i].total_score+","+results[i].pass_score+","+results[i].pass_modify_score+")";
+      if(i==results.length-1){ 
+        query += ";";
+      }
+      else{          
+        query += ",";
+      } 
+      count = count+1;
+    }
+    await this.db.execute(query);  
+  } 
+  //----- questionare version ---//
+  async insertQuestionareVersionMaster(results: any ){
+    var query = "INSERT INTO td_QC_QuestionareVersion  (version_key_id,questionare_id,q_id) VALUES ";    
+    var count =0;
+    
+    for(let i= 0;i< results.length; i++ ){         
+       query += "("+results[i].version_key_id +","+results[i].questionare_id+","+results[i].q_id+")";
+      if(i==results.length-1){ 
+        query += ";";
+      }
+      else{          
+        query += ",";
+      } 
+      count = count+1;
+    }
+    await this.db.execute(query);  
+  } 
+
   async getQuestionareVersion(){
     if(this.db == undefined){await this.openDb();}
-    var sql = "select q.questionare_id , v.version_key_id from th_QC_Questionare q INNER JOIN td_Qc_QuestionareVersion v ON q.questionare_id= v.questionare_id where 1=1 ";
+    var sql = "select distinct q.questionare_id , v.version_key_id from th_QC_Questionare q INNER JOIN td_Qc_QuestionareVersion v ON q.questionare_id= v.questionare_id where 1=1 ";
     const result = await this.db.query(sql);      
     return result.values || []; 
   }
   //-----questionare detail ---//
-  async insertQuestionareDetailMaster(results: any){
-    await results.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertQuestionareDetail(item, resolve); }));
-    }, Promise.resolve()); 
-  } 
-  async insertQuestionareDetail(item: {qn_detail_id:any;defect_group_id:any;dfg_total_score:any;version_key_id:any; }, _callback:any){
+  async insertQuestionareDetailMaster(results: any ){
     var query = "INSERT INTO  td_QC_QuestionareDetail  (qn_detail_id, defect_group_id,dfg_total_score,version_key_id) VALUES ";
-    query += "("+item.qn_detail_id +","+item.defect_group_id+","+item.dfg_total_score+","+item.version_key_id+");";
-    await this.db.execute(query).then(()=>_callback());
-  }
-  //----- questionare defect  ---//
-  async insertQuestionareDefectMaster(results: any){
-    await results.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertQuestionareDefect(item, resolve); }));
-    }, Promise.resolve()); 
+    var count =0;
+    
+    for(let i= 0;i< results.length; i++ ){         
+       query +="("+results[i].qn_detail_id +","+results[i].defect_group_id+","+results[i].dfg_total_score+","+results[i].version_key_id+")";
+      if(i==results.length-1){ 
+        query += ";";
+      }
+      else{          
+        query += ",";
+      } 
+      count = count+1;
+    }
+    await this.db.execute(query);  
   } 
-  async insertQuestionareDefect(item: {qn_defect_id:any;qn_detail_id:any;defect_main_id:any;defect_second_id:any;defect_detail_id:any}, _callback:any){
-    var query = "INSERT INTO td_QC_QuestionareDefect (qn_defect_id, qn_detail_id,defect_main_id,defect_second_id,defect_detail_id) VALUES ";
-    query += "("+item.qn_defect_id +","+item.qn_detail_id+","+item.defect_main_id+","+item.defect_second_id+","+item.defect_detail_id+");";
-    await this.db.execute(query).then(()=>_callback());
-  }
-  //----- questionare point  ---//
-  async insertQuestionarePointMaster(results: any){
-    await results.reduce((promiseChain: Promise<any>, item:any) => {
-        return promiseChain.then(() => new Promise((resolve) => { 
-          this.insertQuestionarePoint(item, resolve); }));
-    }, Promise.resolve()); 
-  } 
-  async insertQuestionarePoint(item: {p:any;d:any;c:any;i:any}, _callback:any){
-    var query = "INSERT INTO td_QC_QuestionarePoint (qn_point_id,qn_defect_id,criteria_id,point) VALUES ";
-    query += "("+item.p +","+item.d+","+item.c+","+item.i+");";
-    await this.db.execute(query).then(()=>_callback());
-    //qn_point_id : p //qn_defect_id : d //criteria_id : c //point :i
-  }
 
+  //----- questionare defect  ---// 
+  async insertQuestionareDefectMaster(results: any, iRound:number, maxRows:number){
+    var query = "INSERT INTO td_QC_QuestionareDefect (qn_defect_id, qn_detail_id,defect_main_id,defect_second_id,defect_detail_id) VALUES ";
+    var count =0;
+    // console.log(" insertQuestionarePointMaster >> " , iRound)
+    if(iRound>0) {
+      iRound = iRound+ Math.ceil(iRound/maxRows);
+    }
+    // console.log(" insertQuestionarePointMaster >>> " , iRound)
+    for(let i= iRound;i< results.length; i++ ){ 
+      query += "("+results[i].qn_defect_id +","+results[i].qn_detail_id+","+results[i].defect_main_id+","+results[i].defect_second_id+","+results[i].defect_detail_id+")";
+      if(count == maxRows){
+        query += ";";
+        break;
+      }
+      else{
+        if(i==results.length-1){ 
+          query += ";";
+        }
+        else{          
+          query += ",";
+        }
+      }
+      count = count+1;
+    }
+    await this.db.execute(query);  
+  } 
+ 
+  //----- questionare point  ---//
+  async insertQuestionarePointMaster(results: any, iRound:number,maxRows:number){
+    var query = "INSERT INTO td_QC_QuestionarePoint (qn_point_id,qn_defect_id,criteria_id,point) VALUES ";
+    var count =0;
+    // console.log(" insertQuestionarePointMaster >> " , iRound)
+    if(iRound>0) {
+      iRound = iRound+ Math.ceil(iRound/maxRows);
+    }
+    // console.log(" insertQuestionarePointMaster >>> " , iRound)
+    for(let i= iRound;i< results.length; i++ ){
+
+      query += "("+results[i].p +","+results[i].d+","+results[i].c+","+results[i].i+")";
+
+      if(count == maxRows){
+        query += ";";
+        break;
+      }
+      else{
+        if(i==results.length-1){ 
+          query += ";";
+        }
+        else{          
+          query += ",";
+        }
+      }
+      count = count+1;
+    }
+    await this.db.execute(query);  
+  } 
+ 
   //----- User Project ---//
   async delUserProject(user_id:string){
     var query = "DELETE FROM td_QC_UserProject"; 
@@ -873,4 +935,24 @@ export class DatabaseService {
     var query = "delete from td_QC_PJReqAuditDFD where req_dfd_id = ? "; 
     return await this.db.run(query,[req_dfd_id]);
   }
+
+   async getDocVer(request_dt_id:any,user_code:any){
+    var query = " SELECT d.req_dfd_id, d.ad_detail_id , d.request_dt_id , d.defect_main_id , d.defect_second_id, d.defect_detail_id ,"+
+    " d.qn_point_id, d.plan_id , d.location_id , d.dfd_image_path , d.dfd_image_url ,  d.important_img , d.upd_img, "+
+    " d.x , d.y , d.pin_status , d.pin_num , d.defect_desc,a.unit_id,a.version_key_id   "+
+    " FROM  td_QC_PJReqAuditDFD d "+
+    " INNER JOIN th_QC_PJReqAudit a ON a.request_dt_id = d.request_dt_id AND a.created_id = d.created_id "+
+    " WHERE d.request_dt_id = ? AND d.created_id =? "; 
+    const result = await this.db.query(query, [request_dt_id,user_code]);      
+    return result.values || [];
+  }
+
+  async getMissQuestionare(){
+    var query = " select distinct version_key_id from th_QC_PJReqAudit "+
+              " where version_key_id not in(select distinct version_key_id from td_QC_QuestionareDetail)"+
+              " order by version_key_id ";
+    const result = await this.db.query(query);      
+    return result.values || [];
+  }
+
 }

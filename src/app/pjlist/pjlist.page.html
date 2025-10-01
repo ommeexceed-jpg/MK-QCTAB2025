@@ -34,10 +34,11 @@
       
       </div>
       <div class="col col-50" style="margin-left:10px" *ngIf="req.project_desc!=undefined">
- 
-            <p><strong>โครงการ :</strong> {{req.project_desc}}</p>
-            <p><strong>จำนวน:</strong> {{req.request_unit}}</p>
-            <p><strong>ผู้ดูแล:</strong> {{req.assign.assign_by}}</p>
+        <div class="row">
+          <div class="col">
+            <p style="color: black !important;"><b>โครงการ :</b> {{req.project_desc}}</p>
+            <p style="color: black !important;"><b>จำนวน:</b> {{req.request_unit}}</p>
+            <p style="color: black !important;"><b>ผู้ดูแล:</b> {{req.assign.assign_by}}</p>
 
             <ion-list class="list" *ngFor="let req_dd of req.req_d">
               <ion-item class="list-item">
@@ -46,7 +47,8 @@
                 </ion-checkbox>
               </ion-item>
             </ion-list>
- 
+          </div>
+        </div>
           <div class="row-btn">
             <button class="button button-balanced"  (click)="downloadDetail()">
                <i class="icon icon-ok"></i> ดาวน์โหลด
